@@ -9,6 +9,7 @@ accessing devices you do not own.
 ## Contents
 
 - `NOTES.md` — the technical chain and findings (offsets, bootargs, caveats).
+- `PROCESS.md` — the story: dead ends, wrong assumptions, and reasoning.
 - `patch-kernelcache.py` — apply the A6/iOS 8.4 AES UID gate patch to a
   **decrypted** kernelcache.
 - `reset-lockout.py` — clear the SpringBoard failed-attempt/lockout keys in a
