@@ -1,0 +1,19 @@
+# Device artifacts and secrets — never commit these
+*.img
+*.dmg
+*.tar
+*.tar.gz
+*.tar.zst
+*.zip
+*.kb
+*.sqlite
+*.db
+*.plist
+*.log
+recovered*/
+photos_by_date/
+build/
+__pycache__/
+.venv/
+bruteforce
+unlock
