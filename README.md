@@ -39,6 +39,8 @@ No device keys, passcodes, disk images, or personal data are included.
   require writing to NAND.
 - **Do not restore or update** the device. A restore destroys the effaceable
   keys needed to decrypt an existing image.
+- Clearing the SpringBoard lockout keys did **not** clear the 10-try state on
+  the 8.4 device we tested; the data-recovery path does not depend on it.
 - The offline `emf_decrypter` from `iphone-dataprotection` produces garbage on
   iOS 7+/8 (`cprotect v4`); use the on-device kext unlock instead.
 - Only use this on a device you own and are authorized to access.

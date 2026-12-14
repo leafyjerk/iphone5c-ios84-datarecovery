@@ -23,11 +23,11 @@ the code. It does not work, for several reasons:
 - Most importantly, the counter is a **delay**, not the lock. Clearing it lets
   you *try*; it does not make a wrong code right.
 
-Later we found the actual 10-try state in `com.apple.springboard.plist`
+Later we found the 10-try state in `com.apple.springboard.plist`
 (`SBDeviceLockFailedAttempts`, `SBDeviceLockBlocked`, …). The system keybag
 itself only carries `HMCK/ITER/SALT/VERS`, and effaceable storage has no
-lockout locker. So the plist is the UI gate — but the real unlock was still the
-PIN, recovered separately.
+lockout locker — but clearing the plist was **not sufficient** on our device
+(see §8). The real unlock was still the PIN, recovered separately.
 
 ## 2. The A4-era toolkit and the hardware-bound KDF
 
@@ -137,9 +137,13 @@ SBDeviceLockBlockStateGeneration = 0
 ```
 
 wrote it back (data partition mounted rw, keybag unlocked), verified the
-read-back, and rebooted. This resets the attempt state only; the passcode is
-unchanged. If SpringBoard ever re-derives the block, the fallback is to delete
-the plist and let it recreate defaults.
+read-back, and rebooted.
+
+**Result: it did not work.** The phone still showed "connect to iTunes" after
+the reboot, so the SpringBoard plist is not the only gate on 8.4 — the block is
+likely re-derived from keybagd/keystore state or the generation counter. We
+stopped there because the data was already recovered. (A full erase would reset
+it, but that destroys the device data and is not needed for recovery.)
 
 ## 9. Getting the data out — and the offline decrypter bug
 
@@ -188,6 +192,8 @@ Lesson: verify against the app's own database before declaring "that's all."
   offline decrypter.
 - Check `Photos.sqlite` before counting photos.
 - Don't diagnose "AMFI" from one binary's SIGTRAP when another binary runs.
+- Don't assume the SpringBoard plist is the only lockout gate; on 8.4 clearing
+  it was not sufficient, so the state is likely keystore-enforced.
 - Don't pipe binaries through a PTY.
 
 ## 12. Ethics

@@ -121,9 +121,9 @@ SBDeviceLockBlockStateGeneration = 96615
 ```
 
 The system keybag only carries `HMCK`, `ITER`, `SALT`, `VERS`, and the
-effaceable lockers are `BAG1`, `Dkey`, `LwVM`, `Skey` (no counter). So clearing
-the SpringBoard keys (with the data partition mounted rw and the keybag
-unlocked) and rebooting is the lever:
+effaceable lockers are `BAG1`, `Dkey`, `LwVM`, `Skey` (no counter). We tried
+clearing the SpringBoard keys (with the data partition mounted rw and the keybag
+unlocked) and rebooting:
 
 ```
 SBDeviceLockFailedAttempts = 0
@@ -132,8 +132,13 @@ SBDeviceLockBlockTimeIntervalSinceReferenceDate = 0.0
 SBDeviceLockBlockStateGeneration = 0
 ```
 
-Back up the original plist first. This resets the attempt state only; the
-passcode itself is unchanged.
+Back up the original plist first.
+
+**Result on our device: it did not work.** After the reboot the phone still
+showed "connect to iTunes"; the 10-try state was not cleared. The SpringBoard
+plist is therefore not the only gate on 8.4 — the block is likely re-derived
+from keybagd/keystore state or the block-generation counter. Treat this method
+as unverified/insufficient; the data-recovery path does not depend on it.
 
 ## References
 
